@@ -14,9 +14,32 @@
  * }
  */
 class Solution {
-    List<int[]>list= new ArrayList<>();
+    class Pair{
+        TreeNode node;
+        int row;
+        int col;
+        Pair(TreeNode node,int row,int col){
+            this.node=node;
+            this.row=row;
+            this.col=col;
+        }
+    }
+    
     public List<List<Integer>> verticalTraversal(TreeNode root) {
-        dfs(root,0,0);
+        List<int[]>list= new ArrayList<>();
+        Queue<Pair> queue= new LinkedList<>();
+        queue.offer(new Pair(root,0,0));
+        while(!queue.isEmpty()){
+            Pair curr=queue.poll();
+            list.add(new int[]{curr.col,curr.row,curr.node.val});
+            if(curr.node.left!=null){
+                queue.offer(new Pair(curr.node.left,curr.row+1,curr.col-1));
+            }
+            if(curr.node.right!=null){
+                queue.offer(new Pair(curr.node.right,curr.row+1,curr.col+1));
+            }
+        }
+        
         Collections.sort(list,(a,b)->{
             if(a[0]!=b[0]){
               return  a[0]-b[0];
@@ -39,12 +62,5 @@ class Solution {
         return ans;
         
     }
-    private void dfs(TreeNode root,int row,int col ){
-        if(root==null){
-            return;
-        }
-        list.add(new int[]{col,row,root.val});
-        dfs(root.left,row+1,col-1);
-        dfs(root.right,row+1,col+1);
-    }
 }
+    
